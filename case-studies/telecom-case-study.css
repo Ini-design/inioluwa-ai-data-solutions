@@ -18,7 +18,12 @@
 .case-page a {
   text-decoration: none;
 }
-
+.case-logo {
+  width: 180px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
 .case-container {
   width: min(1120px, calc(100% - 40px));
   margin: 0 auto;
