@@ -1,1 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A technical case study of a Telecom GenAI Assistant built with Retrieval-Augmented Generation, semantic search, FAISS, FastAPI and Gemini.">
+  <meta name="author" content="Inioluwa AI & Data Solutions">
+  <title>Telecom GenAI Assistant | Inioluwa AI & Data Solutions</title>
 
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="telecom-case-study.css">
+</head>
+
+<body class="case-page">
+
+<header class="case-header">
+  <div class="case-container case-header-inner">
+    <a class="case-brand" href="../index.html">
+      <span class="case-brand-mark">IA</span>
+      <span>
+        <strong>Inioluwa AI & Data Solutions</strong>
+        <small>Turning Data into Intelligence</small>
+      </span>
+    </a>
+
+    <nav class="case-nav" aria-label="Main navigation">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#solutions">Solutions</a>
+      <a href="../index.html#case-studies">Case Studies</a>
+      <a href="../index.html#contact" class="case-nav-cta">Let's talk</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="case-hero">
+  <div class="case-container">
+    <a href="../index.html#case-studies" class="case-back-link">← Back to Case Studies</a>
+
+    <div class="case-hero-content">
+      <p class="case-eyebrow">PROJECT CASE STUDY</p>
+      <h1>Telecom GenAI Assistant</h1>
+
+      <p class="case-hero-subtitle">
+        Building an Evidence-Grounded AI Assistant for Telecommunications Customer Support
+      </p>
+
+      <p class="case-hero-description">
+        A practical exploration of Retrieval-Augmented Generation,
+        semantic search, response evaluation and resource-conscious AI engineering.
+      </p>
+
+      <div class="case-tags">
+        <span>Generative AI</span>
+        <span>Natural Language Processing</span>
+        <span>Retrieval-Augmented Generation</span>
+      </div>
+
+      <div class="case-project-meta">
+        <div>
+          <span class="meta-label">Prepared by</span>
+          <strong>Inioluwa AI & Data Solutions</strong>
+        </div>
+        <div>
+          <span class="meta-label">Project type</span>
+          <strong>Deployed prototype</strong>
+        </div>
+        <div>
+          <span class="meta-label">Focus</span>
+          <strong>Customer support automation</strong>
+        </div>
+      </div>
+
+      <div class="case-hero-actions">
+        <a href="https://huggingface.co/spaces/oluinioluwa814/Telecom"
+           target="_blank" rel="noopener noreferrer"
+           class="case-button case-button-primary">
+          Explore Live Demo ↗
+        </a>
+
+        <a href="https://oluinioluwa814-telecom.hf.space/docs"
+           target="_blank" rel="noopener noreferrer"
+           class="case-button case-button-secondary">
+          View API Documentation
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="case-section">
+  <div class="case-container">
+    <div class="case-section-heading">
+      <p class="case-eyebrow">OVERVIEW</p>
+      <h2>Executive Summary</h2>
+    </div>
+
+    <div class="case-summary-layout">
+      <div class="case-summary-main">
+        <p>
+          Customer-support teams handle large volumes of enquiries.
+          Many involve routine questions that may not always require
+          direct human intervention.
+        </p>
+
+        <p>
+          In telecommunications, this creates an opportunity to explore
+          AI-powered support systems that make assistance more accessible
+          while helping organisations manage operational demands.
+        </p>
+
+        <p>
+          The Telecom GenAI Assistant is a Retrieval-Augmented Generation
+          (RAG) application designed to retrieve relevant telecom support
+          information, generate contextual responses and recognise
+          situations where the available documentation may not be sufficient.
+        </p>
+
+        <p>
+          The application combines semantic retrieval, language-model
+          generation, response evaluation, evidence inspection and
+          streamed responses. It was developed with practical
+          infrastructure constraints in mind.
+        </p>
+      </div>
+
+      <aside class="case-summary-panel">
+        <span class="case-panel-label">Core engineering principle</span>
+        <h3>Evidence before answers. Escalation before guessing.</h3>
+        <p>
+          An AI assistant should not treat every question as answerable.
+          It should recognise when its available information is insufficient.
+        </p>
+      </aside>
+    </div>
+
+    <div class="case-tech-strip">
+      <div><span>Backend</span><strong>FastAPI</strong></div>
+      <div><span>Vector search</span><strong>FAISS</strong></div>
+      <div><span>Embeddings</span><strong>Sentence Transformers</strong></div>
+      <div><span>Generation</span><strong>Gemini 3.1 Flash Lite</strong></div>
+    </div>
+  </div>
+</section>
+
+<section class="case-section case-section-soft">
+  <div class="case-container">
+    <div class="case-section-heading">
+      <p class="case-eyebrow">SOLUTION DEFENSE</p>
+      <h2>The P6 Solution Defense Framework</h2>
+      <p>
+        The project is examined through six areas to explain the business
+        problem, technical decisions, evidence and limitations.
+      </p>
+    </div>
+
+    <div class="p6-grid">
+      <a href="#problem" class="p6-item">
+        <span>01</span>
+        <strong>Problem</strong>
+        <small>What needs to be addressed?</small>
+      </a>
+      <a href="#process" class="p6-item">
+        <span>02</span>
+        <strong>Process</strong>
+        <small>How is the system structured?</small>
+      </a>
+      <a href="#retrieval" class="p6-item">
+        <span>03</span>
+        <strong>Retrieval</strong>
+        <small>Why use a knowledge base?</small>
+      </a>
+      <a href="#evaluation" class="p6-item">
+        <span>04</span>
+        <strong>Evaluation</strong>
+        <small>How is response quality assessed?</small>
+      </a>
+      <a href="#limitations" class="p6-item">
+        <span>05</span>
+        <strong>Limitations</strong>
+        <small>What are the trade-offs?</small>
+      </a>
+      <a href="#proof" class="p6-item">
+        <span>06</span>
+        <strong>Proof</strong>
+        <small>What can be demonstrated?</small>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="case-section" id="problem">
+  <div class="case-container">
+    <div class="case-section-heading">
+      <p class="case-eyebrow">01 — PROBLEM</p>
+      <h2>Understanding the Business Problem</h2>
+    </div>
+
+    <div class="case-two-column">
+      <div>
+        <h3>The challenge</h3>
+        <p>
+          Telecommunications customers may contact support when
+          experiencing issues such as failed recharges, data
+          connectivity problems or network-related difficulties.
+        </p>
+        <p>
+          Some enquiries may be straightforward, but customers can
+          still experience delays while waiting for assistance.
+          Repeated routine enquiries can also add to the workload
+          of support teams.
+        </p>
+        <p>
+          The challenge is to explore whether an AI assistant can
+          help customers access relevant information while recognising
+          when a question requires human attention.
+        </p>
+      </div>
+
+      <div class="case-highlight-card">
+        <h3>Project objectives</h3>
+        <ul class="case-check-list">
+          <li>Understand customer questions expressed in natural language.</li>
+          <li>Retrieve relevant information from a telecom support knowledge base.</li>
+          <li>Generate responses using retrieved context.</li>
+          <li>Identify situations where available evidence is insufficient.</li>
+          <li>Support human escalation instead of guessing.</li>
+          <li>Operate within practical computing constraints.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- 02 PROCESS -->
+    <section class="case-section" id="process">
+      <div class="case-container">
+        <p class="eyebrow">02 — PROCESS</p>
+        <h2>How the system works</h2>
+        <p>
+          The assistant uses a Retrieval-Augmented Generation (RAG) workflow.
+          Rather than relying only on the language model's general knowledge,
+          it retrieves relevant records from a telecom support knowledge base
+          and supplies them as context for response generation.
+        </p>
+
+        <div class="process-flow">
+          <div class="process-step">
+            <span>01</span>
+            <h3>User query</h3>
+            <p>A customer submits a question or describes a telecom issue.</p>
+          </div>
+          <div class="process-step">
+            <span>02</span>
+            <h3>Embedding</h3>
+            <p>The query is converted into a numerical vector.</p>
+          </div>
+          <div class="process-step">
+            <span>03</span>
+            <h3>Retrieval</h3>
+            <p>FAISS searches for the four most relevant records.</p>
+          </div>
+          <div class="process-step">
+            <span>04</span>
+            <h3>Generation</h3>
+            <p>Gemini uses the query and retrieved context to generate a response.</p>
+          </div>
+          <div class="process-step">
+            <span>05</span>
+            <h3>Evaluation</h3>
+            <p>A separate prompt-based LLM judge evaluates the generated response.</p>
+          </div>
+        </div>
+
+        <h3 class="subheading">Technical architecture</h3>
+        <div class="table-wrap">
+          <table class="case-table">
+            <thead>
+              <tr>
+                <th>Component</th>
+                <th>Technology / approach</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Backend</td>
+                <td>Python, FastAPI</td>
+                <td>Handles requests and application endpoints.</td>
+              </tr>
+              <tr>
+                <td>Embeddings</td>
+                <td>all-MiniLM-L6-v2</td>
+                <td>Converts queries and records into vector representations.</td>
+              </tr>
+              <tr>
+                <td>Vector search</td>
+                <td>FAISS</td>
+                <td>Retrieves semantically relevant records.</td>
+              </tr>
+              <tr>
+                <td>Generation</td>
+                <td>Gemini 3.1 Flash Lite</td>
+                <td>Generates responses using retrieved context.</td>
+              </tr>
+              <tr>
+                <td>Evaluation</td>
+                <td>Prompt-based LLM judge</td>
+                <td>Assesses response quality against retrieved evidence.</td>
+              </tr>
+              <tr>
+                <td>Dataset</td>
+                <td>Africa telecom support ticket records</td>
+                <td>Provides the support records used in the knowledge base.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="case-note">
+          Dataset source:
+          <code>electricsheepafrica/africa-synth-telecom-customer-support-ticket-records-nigeria</code>.
+          The application uses resource-conscious processing to work within
+          limited computing resources.
+        </p>
+      </div>
+    </section>
+
+    <!-- 03 RETRIEVAL -->
+    <section class="case-section case-section-alt" id="retrieval">
+      <div class="case-container">
+        <p class="eyebrow">03 — RETRIEVAL</p>
+        <h2>Finding relevant evidence before generating an answer</h2>
+        <p>
+          Retrieval is a central part of this system. The objective is to give
+          the language model relevant support records instead of asking it to
+          answer every question from its general knowledge.
+        </p>
+
+        <div class="detail-grid">
+          <article class="detail-card">
+            <h3>Embedding model</h3>
+            <p>
+              all-MiniLM-L6-v2 converts text into 384-dimensional vectors.
+              Embedding inference runs locally.
+            </p>
+          </article>
+
+          <article class="detail-card">
+            <h3>Vector index</h3>
+            <p>
+              FAISS uses an HNSW index with inner-product search to find
+              semantically similar records.
+            </p>
+          </article>
+
+          <article class="detail-card">
+            <h3>Top-k retrieval</h3>
+            <p>
+              The system retrieves the four highest-ranked records for the
+              generation stage.
+            </p>
+          </article>
+
+          <article class="detail-card">
+            <h3>Evidence inspection</h3>
+            <p>
+              Retrieved record identifiers and available metadata help users
+              inspect the context supplied to the assistant.
+            </p>
+          </article>
+        </div>
+
+        <h3 class="subheading">Example retrieved record</h3>
+        <div class="evidence-card">
+          <div class="evidence-header">
+            <span class="evidence-id">DOC_142</span>
+            <span class="evidence-label">Retrieved evidence example</span>
+          </div>
+          <div class="evidence-details">
+            <p><strong>Issue category:</strong> data_not_working</p>
+            <p><strong>Network:</strong> Airtel</p>
+            <p><strong>Source channel:</strong> Social media</p>
+            <p><strong>Priority:</strong> Low</p>
+            <p>
+              <strong>Record context:</strong> Historical support-ticket
+              resolution information.
+            </p>
+          </div>
+          <p class="case-note">
+            This record provides historical context. It should not be treated
+            as a verified step-by-step troubleshooting procedure.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 EVALUATION -->
+    <section class="case-section" id="evaluation">
+      <div class="case-container">
+        <p class="eyebrow">04 — EVALUATION</p>
+        <h2>Testing the response, not just generating it</h2>
+        <p>
+          The application includes a separate prompt-based LLM judge. It
+          evaluates generated responses against the retrieved evidence and
+          returns assessment fields such as a score, groundedness, a
+          hallucination-risk label and whether improvement is needed.
+        </p>
+
+        <div class="evaluation-grid">
+          <article class="evaluation-card">
+            <div class="evaluation-top">
+              <span class="test-label">TEST A</span>
+              <span class="test-category">Network</span>
+            </div>
+            <h3>“Why is my data slow?”</h3>
+            <div class="evaluation-metrics">
+              <div>
+                <span>Retrieval confidence</span>
+                <strong>0.5</strong>
+              </div>
+              <div>
+                <span>Judge score</span>
+                <strong>0.6</strong>
+              </div>
+              <div>
+                <span>Grounded</span>
+                <strong>False</strong>
+              </div>
+              <div>
+                <span>Risk label</span>
+                <strong>Low</strong>
+              </div>
+              <div>
+                <span>Needs improvement</span>
+                <strong>True</strong>
+              </div>
+            </div>
+            <p>
+              Retrieved records included DOC_373, DOC_142, DOC_680 and
+              DOC_916. They did not provide specific procedures for resolving
+              slow-network problems. However, the assistant still generated
+              general troubleshooting recommendations.
+            </p>
+            <p class="case-finding">
+              <strong>Finding:</strong> The test exposed a gap between
+              retrieved evidence and generated recommendations. The response
+              needed stronger evidence-grounding.
+            </p>
+          </article>
+
+          <article class="evaluation-card">
+            <div class="evaluation-top">
+              <span class="test-label">TEST B</span>
+              <span class="test-category">Billing</span>
+            </div>
+            <h3>“My recharge failed.”</h3>
+            <div class="evaluation-metrics">
+              <div>
+                <span>Retrieved record</span>
+                <strong>DOC_786</strong>
+              </div>
+              <div>
+                <span>Judge score</span>
+                <strong>0.7</strong>
+              </div>
+              <div>
+                <span>Grounded</span>
+                <strong>True</strong>
+              </div>
+              <div>
+                <span>Risk label</span>
+                <strong>Low</strong>
+              </div>
+              <div>
+                <span>Needs improvement</span>
+                <strong>True</strong>
+              </div>
+            </div>
+            <p>
+              The retrieved record contained historical resolution
+              information. It did not necessarily provide a complete
+              procedural guide for resolving a failed recharge.
+            </p>
+            <p class="case-finding">
+              <strong>Finding:</strong> The judge identified that the response
+              still needed improvement, despite returning a grounded result.
+            </p>
+          </article>
+
+          <article class="evaluation-card">
+            <div class="evaluation-top">
+              <span class="test-label">TEST C</span>
+              <span class="test-category">Greeting</span>
+            </div>
+            <h3>“Hello”</h3>
+            <div class="evaluation-metrics">
+              <div>
+                <span>Category</span>
+                <strong>Greeting</strong>
+              </div>
+              <div>
+                <span>Confidence</span>
+                <strong>1.0</strong>
+              </div>
+              <div>
+                <span>Handling</span>
+                <strong>Guided</strong>
+              </div>
+            </div>
+            <p>
+              The assistant recognises a greeting and responds by inviting
+              the customer to describe the issue they need help with.
+            </p>
+            <p class="case-finding">
+              <strong>Finding:</strong> The system can handle a basic
+              conversational input without treating it as a technical
+              support query.
+            </p>
+          </article>
+        </div>
+
+        <p class="case-note">
+          These are selected test observations, not results from a
+          comprehensive benchmark. The judge's “Low” risk label does not
+          guarantee that a response is correct, safe or fully grounded.
+          Automated judge results also require comparison with human
+          assessments.
+        </p>
+      </div>
+    </section>
+    
+    <!-- ENGINEERING CONSIDERATIONS -->
+    <section class="case-section case-section-alt" id="engineering">
+      <div class="case-container">
+        <p class="eyebrow">ENGINEERING CONSIDERATIONS</p>
+        <h2>Designing within practical constraints</h2>
+        <p>
+          The project was developed with limited computing resources in mind.
+          This influenced decisions around embedding, retrieval, processing
+          and response delivery.
+        </p>
+
+        <div class="detail-grid">
+          <article class="detail-card">
+            <h3>Local embeddings</h3>
+            <p>
+              Running the embedding model locally avoids a separate embedding
+              API dependency, while still requiring CPU and memory resources.
+            </p>
+          </article>
+
+          <article class="detail-card">
+            <h3>Limited retrieval context</h3>
+            <p>
+              Retrieving four records limits the number of candidate documents
+              passed to the generation stage. Retrieval quality remains
+              important.
+            </p>
+          </article>
+
+          <article class="detail-card">
+            <h3>Resource-conscious processing</h3>
+            <p>
+              Batch processing helps manage memory during dataset preparation
+              and indexing, although it can affect processing time.
+            </p>
+          </article>
+
+          <article class="detail-card">
+            <h3>Streaming responses</h3>
+            <p>
+              Streaming allows the user to receive the generated response
+              progressively rather than waiting for the entire response.
+            </p>
+          </article>
+
+          <article class="detail-card">
+            <h3>Separate evaluation</h3>
+            <p>
+              A separate evaluation stage makes it possible to inspect
+              response quality instead of treating generation as the final
+              measure of success.
+            </p>
+          </article>
+
+          <article class="detail-card">
+            <h3>Repeated processing</h3>
+            <p>
+              Caching is part of the resource-conscious approach. Its
+              effectiveness depends on appropriate cache keys, expiration
+              and invalidation.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 LIMITATIONS -->
+    <section class="case-section" id="limitations">
+      <div class="case-container">
+        <p class="eyebrow">05 — LIMITATIONS</p>
+        <h2>What still needs improvement</h2>
+        <p>
+          Building an AI assistant is not only about making it respond.
+          It is also about identifying where it can fail and what must be
+          improved before wider deployment.
+        </p>
+
+        <div class="limitations-list">
+          <article class="limitation-item">
+            <span>01</span>
+            <div>
+              <h3>Evidence-grounded generation</h3>
+              <p>
+                The assistant needs stronger controls to prevent it from
+                presenting recommendations that are not supported by
+                retrieved records.
+              </p>
+            </div>
+          </article>
+
+          <article class="limitation-item">
+            <span>02</span>
+            <div>
+              <h3>Retrieval benchmarking</h3>
+              <p>
+                The relevance of the top-four retrieved records needs to be
+                tested against a larger set of labelled queries.
+              </p>
+            </div>
+          </article>
+
+          <article class="limitation-item">
+            <span>03</span>
+            <div>
+              <h3>Evaluation reliability</h3>
+              <p>
+                Automated judge results should be compared with
+                human-labelled assessments to understand how consistently
+                the judge evaluates responses.
+              </p>
+            </div>
+          </article>
+
+          <article class="limitation-item">
+            <span>04</span>
+            <div>
+              <h3>Source transparency</h3>
+              <p>
+                Evidence presentation can be improved so users can more
+                easily understand which retrieved records support an answer.
+              </p>
+            </div>
+          </article>
+
+          <article class="limitation-item">
+            <span>05</span>
+            <div>
+              <h3>Performance measurement</h3>
+              <p>
+                Latency, CPU usage and memory consumption need to be measured
+                under realistic workloads.
+              </p>
+            </div>
+          </article>
+
+          <article class="limitation-item">
+            <span>06</span>
+            <div>
+              <h3>Business validation</h3>
+              <p>
+                The solution still needs feedback and testing with real
+                customer-support teams before its business impact can be
+                established.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <p class="case-note">
+          The current project does not claim verified reductions in support
+          costs, improvements in customer satisfaction or production-scale
+          performance.
+        </p>
+      </div>
+    </section>
+
+    <!-- 06 PROOF -->
+    <section class="case-section case-section-alt" id="proof">
+      <div class="case-container">
+        <p class="eyebrow">06 — PROOF</p>
+        <h2>Explore the working application</h2>
+        <p>
+          The project has a deployed application and API documentation.
+          These provide a way to inspect the implementation and explore
+          its current capabilities.
+        </p>
+
+        <div class="proof-links">
+          <a
+            class="case-button"
+            href="https://huggingface.co/spaces/oluinioluwa814/Telecom"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Explore the live application
+          </a>
+
+          <a
+            class="case-button case-button-outline"
+            href="https://oluinioluwa814-telecom.hf.space/docs"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View API documentation
+          </a>
+        </div>
+
+        <h3 class="subheading">Application evidence</h3>
+        <p>
+          The following areas are useful evidence to include when reviewing
+          the application. Replace each placeholder with a genuine screenshot
+          captured from the deployed project.
+        </p>
+
+        <div class="proof-grid">
+          <div class="proof-placeholder">
+            <div class="proof-placeholder-inner">
+              <span>01</span>
+              <h3>Main interface</h3>
+              <p>
+                Insert a screenshot showing the assistant interface and
+                conversation experience.
+              </p>
+            </div>
+          </div>
+
+          <div class="proof-placeholder">
+            <div class="proof-placeholder-inner">
+              <span>02</span>
+              <h3>Retrieved evidence</h3>
+              <p>
+                Insert a screenshot showing retrieved document identifiers
+                and available evidence details.
+              </p>
+            </div>
+          </div>
+
+          <div class="proof-placeholder">
+            <div class="proof-placeholder-inner">
+              <span>03</span>
+              <h3>Evaluation output</h3>
+              <p>
+                Insert a screenshot showing the judge's evaluation fields
+                for a tested response.
+              </p>
+            </div>
+          </div>
+
+          <div class="proof-placeholder">
+            <div class="proof-placeholder-inner">
+              <span>04</span>
+              <h3>Session analytics</h3>
+              <p>
+                Insert a screenshot showing the application's session
+                analytics.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <p class="case-note">
+          These are placeholders, not screenshots of the live application.
+          Add genuine project screenshots before presenting this section
+          as visual evidence.
+        </p>
+      </div>
+    </section>
+
+    <!-- BUSINESS RELEVANCE -->
+    <section class="case-section" id="business-relevance">
+      <div class="case-container">
+        <p class="eyebrow">BUSINESS RELEVANCE</p>
+        <h2>Where this solution could be useful</h2>
+        <p>
+          Telecommunications providers handle recurring customer enquiries.
+          A knowledge-grounded assistant could help support teams handle
+          routine information requests while directing issues that require
+          further investigation to human support staff.
+        </p>
+
+        <div class="business-relevance-grid">
+          <article class="detail-card">
+            <h3>Routine enquiries</h3>
+            <p>
+              Help customers find relevant information from an available
+              support knowledge base.
+            </p>
+          </article>
+
+          <article class="detail-card">
+            <h3>Evidence visibility</h3>
+            <p>
+              Make retrieved support records available for inspection during
+              response review.
+            </p>
+          </article>
+
+          <article class="detail-card">
+            <h3>Human escalation</h3>
+            <p>
+              Support a workflow where uncertain or unresolved issues can
+              be directed to human support teams.
+            </p>
+          </article>
+        </div>
+
+        <p class="case-note">
+          These are potential business applications. Their effectiveness
+          would need to be validated through real operational testing.
+        </p>
+      </div>
+    </section>
+
+    <!-- FINAL PERSPECTIVE -->
+    <section class="case-final">
+      <div class="case-container">
+        <p class="eyebrow">FINAL PERSPECTIVE</p>
+        <h2>Building AI that is useful, measurable and accountable.</h2>
+        <p>
+          The Telecom GenAI Assistant represents a practical exploration
+          of retrieval-augmented generation, semantic search, response
+          evaluation and resource-conscious AI engineering.
+        </p>
+        <p>
+          More importantly, the testing process highlighted an important
+          engineering lesson: generating an answer is not enough. An AI
+          support system must also be able to show where its information
+          comes from, recognise evidence gaps and improve through evaluation.
+        </p>
+        <a
+          class="case-button"
+          href="https://huggingface.co/spaces/oluinioluwa814/Telecom"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Visit the project
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="case-footer">
+    <div class="case-container case-footer-content">
+      <a href="../index.html" class="case-footer-brand">
+        Inioluwa AI &amp; Data Solutions
+      </a>
+      <p>
+        Turning Data into Intelligence. Building AI That Matters.
+      </p>
+      <p>
+        &copy; <span id="case-year"></span>
+        Inioluwa AI &amp; Data Solutions. All rights reserved.
+      </p>
+      <a href="../index.html">Back to main website</a>
+    </div>
+  </footer>
+
+  <script src="telecom-case-study.js" defer></script>
+</body>
+</html>
