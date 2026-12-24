@@ -445,4 +445,12 @@ button { font: inherit; }
   .primary-nav.open { display: flex; flex-direction: column; }
   .nav-link { padding: 12px 8px; }
   .nav-cta { margin-top: 6px; text-align: center; }
-  .menu-toggle[aria-expanded="true"] span:nt
+  .menu-toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+   }
+  .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+  }
+  .menu-toggle[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+  }
