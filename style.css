@@ -41,6 +41,225 @@ button { font: inherit; }
         width: 95px;
         height: 36px;
     }
+   
+/* =========================================
+   MOBILE RESPONSIVENESS ADDITIONS
+   Add inside the existing @media (max-width: 700px)
+========================================= */
+
+/* 1. HERO SECTION */
+.hero {
+  padding: 45px 0 30px;
+}
+
+.hero-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 15px;
+  min-height: auto;
+}
+
+.hero-copy {
+  width: 100%;
+  max-width: 100%;
+}
+
+.hero h1 {
+  font-size: clamp(36px, 9vw, 46px);
+  letter-spacing: -2px;
+}
+
+.hero-description {
+  font-size: 14px;
+  margin: 18px 0 22px;
+}
+
+.hero-visual {
+  width: 100%;
+  min-height: 340px;
+  transform: none;
+  overflow: hidden;
+}
+
+.orbit-a {
+  width: 290px;
+  height: 210px;
+}
+
+.orbit-b {
+  width: 220px;
+  height: 310px;
+}
+
+.visual-core {
+  width: 160px;
+  height: 160px;
+}
+
+.card-top {
+  right: 0;
+  top: 35px;
+}
+
+.card-bottom {
+  left: 0;
+  bottom: 35px;
+}
+
+.hero-bottom {
+  flex-wrap: wrap;
+  gap: 15px;
+  padding-top: 24px;
+}
+
+.focus-items {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-actions .button {
+  max-width: 100%;
+}
+
+/* 2. ABOUT SECTION */
+.about-panel {
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  overflow: hidden;
+}
+
+.about-main {
+  padding: 30px 24px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.about-main h3 {
+  margin: 25px 0 14px;
+  font-size: 25px;
+}
+
+.about-main p {
+  font-size: 13px;
+}
+
+.about-side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+  width: 100%;
+  padding: 28px 24px;
+  box-sizing: border-box;
+}
+
+.principle {
+  width: 100%;
+  min-width: 0;
+  gap: 13px;
+}
+
+.principle h4 {
+  font-size: 15px;
+}
+
+.principle p {
+  font-size: 12px;
+}
+
+/* 3. CORE VALUES / IDENTITY SECTION */
+.identity-grid {
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  gap: 16px;
+}
+
+.identity-card {
+  width: 100%;
+  min-width: 0;
+  min-height: auto;
+  box-sizing: border-box;
+  padding: 22px;
+}
+
+.identity-card h3 {
+  font-size: 19px;
+}
+
+.identity-card p {
+  font-size: 13px;
+}
+
+/* 4. SERVICES SECTION */
+.service-grid {
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  gap: 18px;
+}
+
+.service-card {
+  width: 100%;
+  min-width: 0;
+  min-height: auto;
+  box-sizing: border-box;
+  padding: 24px 22px;
+}
+
+.service-card h3 {
+  font-size: 19px;
+}
+
+.service-card p {
+  font-size: 13px;
+}
+
+/* 5. CONTACT SECTION */
+.contact-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 35px;
+  width: 100%;
+}
+
+.contact-copy,
+.contact-card {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.contact-copy h2 {
+  max-width: 100%;
+  font-size: clamp(32px, 8vw, 40px);
+}
+
+.contact-copy .section-lead {
+  max-width: 100%;
+  font-size: 14px;
+}
+
+.contact-methods {
+  flex-direction: column;
+  width: 100%;
+}
+
+.contact-method {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.contact-card {
+  min-height: 280px;
+  padding: 28px 24px;
+}
+
+.contact-card h3 {
+  max-width: 100%;
+  font-size: 23px;
+}
+
+.social-links {
+  flex-wrap: wrap;
+}
+   
 }
 .brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px 11px 11px 3px; background: var(--green-900); color: white; font-family: var(--font-heading); font-weight: 800; font-size: 22px; }
 .brand-name { display: block; font-family: var(--font-heading); font-size: 14px; line-height: 1.25; font-weight: 600; letter-spacing: -.4px; }
@@ -182,7 +401,7 @@ button { font: inherit; }
 .cta-content h2 { max-width: 610px; margin: 0; color: white; font-size: clamp(30px, 4vw, 43px); line-height: 1.2; letter-spacing: -1.8px; }
 .cta-content h2 span { color: #a8d9bb; }
 .cta-content p:not(.eyebrow) { margin: 12px 0 0; color: #c4d9cb; font-size: 12px; }
-.button-light { flex-shrink: 0; background: white; color: var(--green-900); }
+.button-light { flex-shrink: 1; background: white; color: var(--green-900); }
 .button-light:hover { background: #e8f4ec; }
 .contact-section { background: #f7faf7; }
 .contact-grid { display: grid; grid-template-columns: 1fr .8fr; gap: 90px; align-items: center; }
