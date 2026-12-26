@@ -453,10 +453,7 @@ button { font: inherit; }
   flex-wrap: wrap;
 }
 
-  /*================================
-   CASE STUDIES SECTION
-================================ */
-
+/* CASE STUDIES SECTION */
 .case-studies-section {
   padding: 100px 0;
   background: var(--green-50);
@@ -583,7 +580,6 @@ button { font: inherit; }
   .case-study-info {
     padding: 28px;
   }
-
   .case-study-visual h3 {
     font-size: 24px;
   }
