@@ -88,7 +88,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (whatsappLink) {
     const digits = SITE_CONFIG.whatsapp.replace(/\D/g, "");
-    if (digits && SITE_CONFIG.whatsapp !== "+2348107811636") {
+    if (digits && SITE_CONFIG.whatsapp !== "**********") {
       whatsappLink.href = `https://wa.me/${digits}`;
       whatsappLink.target = "_blank";
       whatsappLink.rel = "noopener noreferrer";
