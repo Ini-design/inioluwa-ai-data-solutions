@@ -7,7 +7,7 @@ const SITE_CONFIG = {
   email: "oluinioluwa814@gmail.com",
   projects: {
     wealth: "https://huggingface.co/spaces/oluinioluwa814/WealthMangementAdvisor",
-    telecom: "https://huggingface.co/spaces/oluinioluwa814/Telecommunications",
+    telecom: "https://huggingface.co/spaces/oluinioluwa814/Telecom",
     briefly: "https://huggingface.co/spaces/oluinioluwa814/PDF",
     "fake-news":
 "https://fake-news-6tab.onrender.com/"
@@ -88,7 +88,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (whatsappLink) {
     const digits = SITE_CONFIG.whatsapp.replace(/\D/g, "");
-    if (digits && SITE_CONFIG.whatsapp !== "********") {
+    if (digits && SITE_CONFIG.whatsapp !== "+2348107811636") {
       whatsappLink.href = `https://wa.me/${digits}`;
       whatsappLink.target = "_blank";
       whatsappLink.rel = "noopener noreferrer";
