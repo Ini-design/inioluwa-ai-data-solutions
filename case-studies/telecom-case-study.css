@@ -955,6 +955,7 @@
   color: var(--green-950, #0b261e);
 }
 .case-proof {
+  max-width: 100%;
   width: 320px;
   height: auto;
   object-fit: contain;
