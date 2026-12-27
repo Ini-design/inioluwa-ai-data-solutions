@@ -906,7 +906,12 @@
 .case-proof-card .case-button-secondary {
   color: #ffffff;
 }
-
+.case-proof {
+  width: 320px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
 .case-screenshot-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
