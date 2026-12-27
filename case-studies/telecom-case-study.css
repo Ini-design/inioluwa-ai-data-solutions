@@ -148,7 +148,33 @@
   background: var(--green-700, #1f704f);
   color: #ffffff;
 }
+.case-header .case-header-inner {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  box-sizing: border-box;
+}
 
+.case-header .case-brand {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.case-header .case-logo {
+  width: 72px;
+  height: auto;
+  flex-shrink: 0;
+}
 /* HERO */
 
 .case-hero {
