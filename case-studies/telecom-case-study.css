@@ -906,12 +906,7 @@
 .case-proof-card .case-button-secondary {
   color: #ffffff;
 }
-.case-proof {
-  width: 320px;
-  height: auto;
-  object-fit: contain;
-  display: block;
-}
+
 .case-screenshot-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -943,13 +938,11 @@
   font-family: "Manrope", sans-serif;
   font-size: 0.95rem;
 }
-
 .case-screenshot-placeholder small {
   color: var(--muted, #68756d);
   font-size: 0.8rem;
   margin-top: 7px;
 }
-
 .case-note-box {
   border: 1px solid var(--line, #e2eae4);
   border-radius: 9px;
@@ -958,13 +951,16 @@
   font-size: 0.86rem;
   margin-top: 28px;
 }
-
 .case-note-box strong {
   color: var(--green-950, #0b261e);
 }
-
+.case-proof {
+  width: 320px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
 /* FINAL SECTION */
-
 .case-final-section {
   background: var(--green-900, #103b2d);
   color: #ffffff;
